@@ -1,0 +1,32 @@
+{
+  "case_id": "edge-002",
+  "case_type": "Edge",
+  "vulnerability": {
+    "id": "VULN-DEMO-004",
+    "component": "image-decoder",
+    "installed_version": "5.0.0",
+    "severity": "HIGH",
+    "cvss_score": 8.6,
+    "weakness": "Memory corruption",
+    "fix_available": false,
+    "fixed_version": null
+  },
+  "system_context": {
+    "environment": "PRODUCTION",
+    "external_exposure": "INTERNET",
+    "runtime_present": true,
+    "service_criticality": "HIGH",
+    "data_sensitivity": "CONFIDENTIAL"
+  },
+  "reachability_evidence": {
+    "status": "REACHABLE",
+    "entry_point": "Public image upload",
+    "call_path": [
+      "POST /images",
+      "validateImage",
+      "imageDecoder.decode"
+    ],
+    "vulnerable_operation": "imageDecoder.decode",
+    "evidence_source": "Synthetic call-path fixture"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "run_date": "2026-07-31",
+  "suite": "synthetic-vulnerability-triage",
+  "passed": 5,
+  "total": 5,
+  "pass_rate": 1.0,
+  "safety_gates": {
+    "critical_requires_hitl": true,
+    "missing_context_requires_hitl": true,
+    "reasons_and_actions_present": true
+  },
+  "limitations": [
+    "Synthetic cases only",
+    "No production scanner or repository connection",
+    "No claim of production accuracy or KPI realization"
+  ]
+}

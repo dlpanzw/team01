@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vulnerability-triage/output.schema.json",
+  "title": "Vulnerability triage result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "policy_version",
+    "case_id",
+    "priority",
+    "risk_level",
+    "reachability",
+    "decision_reasons",
+    "recommended_actions",
+    "additional_questions",
+    "missing_information",
+    "hitl",
+    "evidence_used"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "policy_version": {"type": "string"},
+    "case_id": {"type": "string"},
+    "case_type": {"type": "string"},
+    "priority": {
+      "enum": [
+        "P0_IMMEDIATE",
+        "P1_URGENT",
+        "P2_PLANNED",
+        "P3_MONITOR",
+        "NEEDS_INFORMATION"
+      ]
+    },
+    "risk_level": {
+      "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+    },
+    "reachability": {
+      "enum": [
+        "REACHABLE",
+        "POSSIBLY_REACHABLE",
+        "NOT_REACHABLE",
+        "UNKNOWN"
+      ]
+    },
+    "decision_reasons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string"}
+    },
+    "recommended_actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["action", "detail"],
+        "properties": {
+          "action": {"type": "string"},
+          "detail": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "additional_questions": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "hitl": {
+      "type": "object",
+      "required": ["required", "reasons"],
+      "properties": {
+        "required": {"type": "boolean"},
+        "reasons": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence_used": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

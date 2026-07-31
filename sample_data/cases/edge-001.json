@@ -1,0 +1,28 @@
+{
+  "case_id": "edge-001",
+  "case_type": "Edge",
+  "vulnerability": {
+    "id": "VULN-DEMO-003",
+    "component": "test-helper",
+    "installed_version": "0.8.0",
+    "severity": "HIGH",
+    "cvss_score": 8.8,
+    "weakness": "Command injection",
+    "fix_available": true,
+    "fixed_version": "0.9.2"
+  },
+  "system_context": {
+    "environment": "DEVELOPMENT",
+    "external_exposure": "NONE",
+    "runtime_present": false,
+    "service_criticality": "LOW",
+    "data_sensitivity": "PUBLIC"
+  },
+  "reachability_evidence": {
+    "status": "NOT_REACHABLE",
+    "entry_point": "Developer test command",
+    "call_path": [],
+    "vulnerable_operation": "testHelper.run",
+    "evidence_source": "Synthetic production build manifest"
+  }
+}

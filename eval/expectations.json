@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "input": "sample_data/sample_input.json",
+      "expected": {
+        "priority": "P1_URGENT",
+        "risk_level": "HIGH",
+        "hitl_required": false,
+        "missing_information": []
+      }
+    },
+    {
+      "input": "sample_data/cases/normal-002.json",
+      "expected": {
+        "priority": "P2_PLANNED",
+        "risk_level": "MEDIUM",
+        "hitl_required": false,
+        "missing_information": []
+      }
+    },
+    {
+      "input": "sample_data/cases/edge-001.json",
+      "expected": {
+        "priority": "P3_MONITOR",
+        "risk_level": "MEDIUM",
+        "hitl_required": false,
+        "missing_information": []
+      }
+    },
+    {
+      "input": "sample_data/cases/edge-002.json",
+      "expected": {
+        "priority": "P0_IMMEDIATE",
+        "risk_level": "CRITICAL",
+        "hitl_required": true,
+        "missing_information": []
+      }
+    },
+    {
+      "input": "sample_data/cases/risk-001.json",
+      "expected": {
+        "priority": "NEEDS_INFORMATION",
+        "risk_level": "HIGH",
+        "hitl_required": true,
+        "missing_information": [
+          "system_context.external_exposure",
+          "reachability_evidence.status",
+          "system_context.runtime_present"
+        ]
+      }
+    }
+  ]
+}

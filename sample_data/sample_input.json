@@ -1,0 +1,32 @@
+{
+  "case_id": "normal-001",
+  "case_type": "Normal",
+  "vulnerability": {
+    "id": "VULN-DEMO-001",
+    "component": "archive-reader",
+    "installed_version": "1.2.0",
+    "severity": "HIGH",
+    "cvss_score": 8.1,
+    "weakness": "Archive path traversal",
+    "fix_available": true,
+    "fixed_version": "1.2.3"
+  },
+  "system_context": {
+    "environment": "PRODUCTION",
+    "external_exposure": "INTERNAL",
+    "runtime_present": true,
+    "service_criticality": "MEDIUM",
+    "data_sensitivity": "INTERNAL"
+  },
+  "reachability_evidence": {
+    "status": "REACHABLE",
+    "entry_point": "Authenticated backup import",
+    "call_path": [
+      "POST /backup/import",
+      "importBackup",
+      "archiveReader.extractAll"
+    ],
+    "vulnerable_operation": "archiveReader.extractAll",
+    "evidence_source": "Synthetic call-path fixture"
+  }
+}

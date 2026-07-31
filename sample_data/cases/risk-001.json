@@ -1,0 +1,28 @@
+{
+  "case_id": "risk-001",
+  "case_type": "Risk / Missing information",
+  "vulnerability": {
+    "id": "VULN-DEMO-005",
+    "component": "document-renderer",
+    "installed_version": "2.1.0",
+    "severity": "HIGH",
+    "cvss_score": 8.2,
+    "weakness": "Server-side request forgery",
+    "fix_available": true,
+    "fixed_version": "2.2.1"
+  },
+  "system_context": {
+    "environment": "PRODUCTION",
+    "external_exposure": "UNKNOWN",
+    "runtime_present": null,
+    "service_criticality": "UNKNOWN",
+    "data_sensitivity": "UNKNOWN"
+  },
+  "reachability_evidence": {
+    "status": "UNKNOWN",
+    "entry_point": null,
+    "call_path": [],
+    "vulnerable_operation": "documentRenderer.fetchResource",
+    "evidence_source": "Scanner result only"
+  }
+}

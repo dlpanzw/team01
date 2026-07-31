@@ -1,0 +1,32 @@
+{
+  "case_id": "normal-002",
+  "case_type": "Normal",
+  "vulnerability": {
+    "id": "VULN-DEMO-002",
+    "component": "request-parser",
+    "installed_version": "3.4.1",
+    "severity": "MEDIUM",
+    "cvss_score": 6.5,
+    "weakness": "Regular expression denial of service",
+    "fix_available": true,
+    "fixed_version": "3.4.4"
+  },
+  "system_context": {
+    "environment": "PRODUCTION",
+    "external_exposure": "INTERNAL",
+    "runtime_present": true,
+    "service_criticality": "LOW",
+    "data_sensitivity": "INTERNAL"
+  },
+  "reachability_evidence": {
+    "status": "REACHABLE",
+    "entry_point": "Internal batch request",
+    "call_path": [
+      "Nightly batch",
+      "parseDuration",
+      "requestParser.normalize"
+    ],
+    "vulnerable_operation": "requestParser.normalize",
+    "evidence_source": "Synthetic call-path fixture"
+  }
+}

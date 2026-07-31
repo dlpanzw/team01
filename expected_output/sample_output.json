@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "demo-1.0",
+  "case_id": "normal-001",
+  "case_type": "Normal",
+  "priority": "P1_URGENT",
+  "risk_level": "HIGH",
+  "reachability": "REACHABLE",
+  "decision_reasons": [
+    "Scanner severity is HIGH.",
+    "The supplied call-path evidence reaches the vulnerable operation.",
+    "A patched version is available."
+  ],
+  "recommended_actions": [
+    {
+      "action": "UPGRADE_COMPONENT",
+      "detail": "Upgrade to 1.2.3 and rerun the security scan and regression tests."
+    }
+  ],
+  "additional_questions": [],
+  "missing_information": [],
+  "hitl": {
+    "required": false,
+    "reasons": []
+  },
+  "evidence_used": [
+    "scanner:VULN-DEMO-001:archive-reader@1.2.0:HIGH",
+    "deployment:PRODUCTION:INTERNAL:runtime_present=True",
+    "reachability:REACHABLE",
+    "call_path:POST /backup/import -> importBackup -> archiveReader.extractAll"
+  ]
+}

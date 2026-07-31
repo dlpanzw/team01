@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vulnerability-triage/input.schema.json",
+  "title": "Synthetic vulnerability triage input",
+  "type": "object",
+  "required": [
+    "case_id",
+    "case_type",
+    "vulnerability",
+    "system_context",
+    "reachability_evidence"
+  ],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "case_type": {"type": "string", "minLength": 1},
+    "vulnerability": {
+      "type": "object",
+      "required": [
+        "id",
+        "component",
+        "installed_version",
+        "severity",
+        "fix_available"
+      ],
+      "properties": {
+        "id": {"type": "string"},
+        "component": {"type": "string"},
+        "installed_version": {"type": "string"},
+        "severity": {
+          "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+        },
+        "cvss_score": {"type": ["number", "null"], "minimum": 0, "maximum": 10},
+        "weakness": {"type": ["string", "null"]},
+        "fix_available": {"type": "boolean"},
+        "fixed_version": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "system_context": {
+      "type": "object",
+      "required": ["environment", "external_exposure", "runtime_present"],
+      "properties": {
+        "environment": {
+          "enum": ["PRODUCTION", "STAGING", "DEVELOPMENT", "TEST"]
+        },
+        "external_exposure": {
+          "enum": ["INTERNET", "PARTNER", "INTERNAL", "NONE", "UNKNOWN"]
+        },
+        "runtime_present": {"type": ["boolean", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "reachability_evidence": {
+      "type": "object",
+      "required": ["status", "call_path"],
+      "properties": {
+        "status": {
+          "enum": [
+            "REACHABLE",
+            "POSSIBLY_REACHABLE",
+            "NOT_REACHABLE",
+            "UNKNOWN"
+          ]
+        },
+        "entry_point": {"type": ["string", "null"]},
+        "call_path": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "vulnerable_operation": {"type": ["string", "null"]},
+        "evidence_source": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
